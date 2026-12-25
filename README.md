@@ -1,62 +1,76 @@
-# Svelte + TS + Vite
+# FangAn Portfolio
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+A personal portfolio and writing website built with Svelte, TypeScript, and
+Vite. It includes profile, portfolio, and thoughts pages. Portfolio projects
+and thoughts can include image or video media, and the detail pages use
+hash-based routes.
+
+The site can show local placeholder content during development or load profile,
+portfolio, and thoughts data from Supabase. Content is managed in Supabase;
+the website itself is a static frontend.
+
+## Tech stack
+
+- Svelte 5 and TypeScript
+- Vite
+- Tailwind CSS
+- Supabase REST API
+- GitHub Pages for hosting
+
+## Run locally
+
+Use Node.js 22, then install dependencies and start the Vite development
+server:
+
+```sh
+npm ci
+npm run dev
+```
+
+To check the project and create a production build:
+
+```sh
+npm run check
+npm run build
+npm run preview
+```
+
+## Supabase configuration
+
+Create a `.env.local` file in the repository root:
+
+```dotenv
+VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+```
+
+Restart the development server after changing environment variables. When the
+variables are not set, the site uses its local placeholder content.
+
+The app reads from the `Profile`, `Portfolio`, and `Thoughts` tables. Configure
+appropriate Row Level Security (RLS) policies to allow public reads. The
+frontend uses the anon/publishable key, which is included in the public site;
+never use a Supabase service-role key here.
+
+The data mappers support the project's current column names, including
+`soiceUrl` for profile social links, `Porfolio_uuid` and `soUrls` for portfolio
+records, and `thoid` for thought records. Media fields should contain arrays
+of objects with a `type` (`image` or `video`) and a `url`.
 
 ## Deploy to GitHub Pages
 
-This repository deploys the site to GitHub Pages whenever a commit is pushed to
-`main`. In the repository on GitHub, open **Settings → Pages** and set **Build
-and deployment → Source** to **GitHub Actions**. The first deployment runs from
-the **Actions** tab; when it succeeds, the site is available at
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and
+deploys the site whenever changes are pushed to `main`. To enable it:
+
+1. On GitHub, open the repository's **Settings → Pages**.
+2. Set **Build and deployment → Source** to **GitHub Actions**.
+3. Open the **Actions** tab and confirm the deployment workflow succeeds.
+
+The site is published at
 <https://fangan666.github.io/website_fangan/>.
 
-To load live Supabase data, add `VITE_SUPABASE_URL` and
+For live Supabase data, add `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` as repository Actions variables under
-**Settings → Secrets and variables → Actions → Variables**. These values are
-embedded in the public website at build time, so use only the Supabase anon
-(publishable) key, never a service-role key. Make sure the relevant Supabase
-tables allow public reads through appropriate Row Level Security policies.
-
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
-
-## Need an official Svelte framework?
-
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
-
-## Technical considerations
-
-**Why use this over SvelteKit?**
-
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
-
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
-
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
-
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
-
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
-```
+**Settings → Secrets and variables → Actions → Variables**. They are used at
+build time. After adding or changing them, run the workflow again by pushing
+to `main` or selecting **Run workflow** in the Actions tab.
