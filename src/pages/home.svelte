@@ -1,0 +1,1 @@
+<section class="home-empty" aria-label="Home"></section>
