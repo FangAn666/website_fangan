@@ -40,8 +40,8 @@
 
     try {
       items = await fetchPortfolioItems()
-      console.info('[Supabase] Portfolio rows:', items.length)
-      console.table(items)
+      // console.info('[Supabase] Portfolio rows:', items.length)
+      // console.table(items)
     } catch (error) {
       console.error('Unable to load portfolio:', error)
       loadError = 'Unable to load portfolio projects.'

@@ -25,7 +25,7 @@
       thought = thoughts.find((candidate) =>
         (candidate.thoid ?? candidate.id) === thoughtId
       ) ?? null
-      console.info('[Supabase] Thought detail:', thought ?? 'null')
+      // console.info('[Supabase] Thought detail:', thought ?? 'null')
     } catch (error) {
       console.error('Unable to load thought:', error)
       thought = null

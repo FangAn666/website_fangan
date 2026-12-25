@@ -17,7 +17,7 @@
 
     try {
       profile = await fetchProfile()
-      console.info('[Supabase] Profile loaded:', profile ?? 'null')
+      // console.info('[Supabase] Profile loaded:', profile ?? 'null')
     } catch (error) {
       console.error('Unable to load profile:', error)
       profile = null

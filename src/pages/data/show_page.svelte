@@ -24,7 +24,7 @@
       item = items.find((candidate) =>
         (candidate.thumbnailUrl || candidate.id) === itemId
       ) ?? null
-      console.info('[Supabase] Portfolio detail:', item ?? 'null')
+      // console.info('[Supabase] Portfolio detail:', item ?? 'null')
     } catch (error) {
       console.error('Unable to load portfolio item:', error)
       item = null

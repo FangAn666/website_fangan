@@ -9,7 +9,7 @@
   import ShowPage from './pages/data/show_page.svelte'
   import ThoughtPage from './pages/data/thought_page.svelte'
   import { getRoute, type Route } from './routers/router_1'
-  import { getSupabaseConfig, isSupabaseConfigured } from './data/api'
+  import { isSupabaseConfigured } from './data/api'
   import { fetchProfile, profile as placeholderProfile, type ProfileData } from './data/profile'
 
   let route = $state<Route>('home')
@@ -33,22 +33,19 @@
   }
 
   onMount(() => {
-    const config = getSupabaseConfig()
-    console.info('[Supabase] Status:', {
-      configured: isSupabaseConfigured(),
-      url: config?.url ?? null,
-      keyDetected: Boolean(config?.anonKey),
-    })
+    // console.info('[Supabase] Status:', {
+    //   configured: isSupabaseConfigured(),
+    // })
     readRoute()
     if (isSupabaseConfigured()) {
       void fetchProfile()
         .then((loadedProfile) => {
           profile = loadedProfile
-          console.info('[Supabase] Footer profile loaded:', loadedProfile ?? 'null')
-          console.table({
-            github: loadedProfile?.socialUrls?.github ?? 'No GitHub URL',
-            linkedin: loadedProfile?.socialUrls?.linkedin ?? 'No LinkedIn URL',
-          })
+          // console.info('[Supabase] Footer profile loaded:', loadedProfile ?? 'null')
+          // console.table({
+          //   github: loadedProfile?.socialUrls?.github ?? 'No GitHub URL',
+          //   linkedin: loadedProfile?.socialUrls?.linkedin ?? 'No LinkedIn URL',
+          // })
         })
         .catch((error) => {
           console.error('[Supabase] Unable to load footer profile:', error)

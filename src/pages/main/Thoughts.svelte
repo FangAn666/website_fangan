@@ -43,8 +43,8 @@
 
     try {
       items = await fetchThoughts()
-      console.info('[Supabase] Thought rows:', items.length)
-      console.table(items)
+      // console.info('[Supabase] Thought rows:', items.length)
+      // console.table(items)
     } catch (error) {
       console.error('Unable to load thoughts:', error)
       loadError = 'Unable to load thoughts.'
