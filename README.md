@@ -2,6 +2,21 @@
 
 This template should help get you started developing with Svelte and TypeScript in Vite.
 
+## Deploy to GitHub Pages
+
+This repository deploys the site to GitHub Pages whenever a commit is pushed to
+`main`. In the repository on GitHub, open **Settings → Pages** and set **Build
+and deployment → Source** to **GitHub Actions**. The first deployment runs from
+the **Actions** tab; when it succeeds, the site is available at
+<https://fangan666.github.io/website_fangan/>.
+
+To load live Supabase data, add `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` as repository Actions variables under
+**Settings → Secrets and variables → Actions → Variables**. These values are
+embedded in the public website at build time, so use only the Supabase anon
+(publishable) key, never a service-role key. Make sure the relevant Supabase
+tables allow public reads through appropriate Row Level Security policies.
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
