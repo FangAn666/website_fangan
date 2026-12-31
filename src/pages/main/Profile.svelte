@@ -43,10 +43,10 @@
     <div class="profile-story">
       <p class="profile-lead">
         I'm {profile.realName} ({profile.brandName})<br/>
-        {profile.summer}.
+        {@html profile.summer}.
       </p>
       <p>
-        {profile.about}
+        {@html profile.about}
       </p>
 
       <div class="profile-details">
@@ -54,7 +54,7 @@
           <p class="detail-label">What I do</p>
           <ul>
             {#each profile.whatIDo as item}
-              <li>{item}</li>
+              <li>{@html item}</li>
             {/each}
           </ul>
         </div>
@@ -62,7 +62,7 @@
           <p class="detail-label">Experience</p>
           <ul>
             {#each profile.experience as item}
-              <li>{item}</li>
+              <li>{@html item}</li>
             {/each}
           </ul>
         </div>

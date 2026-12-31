@@ -81,7 +81,7 @@
         </header>
         {#if item.content}
           <div class="portfolio-detail-content">
-            {item.content}
+            {@html item.content}
           </div>
         {/if}
       {:else}
@@ -90,7 +90,7 @@
         </header>
         {#if item.content}
           <div class="portfolio-detail-content">
-            {item.content}
+            {@html item.content}
           </div>
         {/if}
       {/if}

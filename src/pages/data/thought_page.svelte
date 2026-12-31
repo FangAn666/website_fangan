@@ -70,7 +70,7 @@
   </header>
 
   <div class="thought-detail-content">
-    <p>{thought?.content ?? 'This is placeholder article content.'}</p>
+    {@html thought?.content ?? 'This is placeholder article content.'}
   </div>
   
   <!-- TODO: Fetch article media and hide this section when mediaUrl is empty. -->
