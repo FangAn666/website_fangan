@@ -575,12 +575,17 @@ main {
   padding-top: 20px;
   color: #bdc7d5;
   font-size: 17px;
-  line-height: 1.85;
-  white-space: pre-wrap;
+  line-height: 1.75;
+  white-space: pre-line;
 }
 
 .thought-detail-content p {
-  margin: 0;
+  margin-block: 0;
+}
+
+.thought-detail-content p:empty,
+.thought-detail-content p:has(> br:only-child) {
+  display: none;
 }
 
 .thought-steps {

@@ -52,6 +52,7 @@
     currentMediaIndex =
       (currentMediaIndex + direction + mediaItems.length) % mediaItems.length
   }
+
 </script>
 
 <article class="thought-detail-page">
